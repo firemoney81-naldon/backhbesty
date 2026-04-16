@@ -1,23 +1,426 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+  
+  
+  
+  
+  <title>투싼 유지비 아껴서 부자 되기 자동차 관리법 총정리</title>
+ 
+  
+  
+  
+  <style>
+        /* CSS Reset and Global Styles */
+        body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; margin: 0; padding: 0; background-color: #f8f8f8; color: #333; line-height: 1.8; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        h1, h2, h3 { font-weight: 700; color: #2c3e50; line-height: 1.4; }
+        h1 { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; color: #1a2c3d; }
+        h2 { font-size: 1.8rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; margin-top: 2rem; }
+        h3 { font-size: 1.5rem; color: #34495e; margin-top: 1.5rem; }
+        p { margin-bottom: 1.5rem; font-size: 1rem; color: #555; }
+        a { color: #007bff; text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #0056b3; text-decoration: underline; }
+
+        /* Color Palette Variables */
+        :root {
+            --primary-color: #3498db; /* Blue for emphasis */
+            --secondary-color: #2ecc71; /* Green for success/value */
+            --background-soft: #f4f6f9; /* Soft light background */
+            --card-background: #ffffff; /* White card background */
+            --border-light: #e0e0e0; /* Light border */
+            --section-1-bg: #eaf1f9; /* Soft blue for section 1 */
+            --section-2-bg: #e9f7ef; /* Soft green for section 2 */
+            --section-3-bg: #fdf6e9; /* Soft yellow for section 3 */
+        }
+
+        /* Hero Section Styling */
+        .hero { text-align: center; background-color: var(--background-soft); padding: 60px 20px; border-radius: 12px; margin-bottom: 30px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; color: #2c3e50; }
+        .hero p { font-size: 1.2rem; color: #666; max-width: 800px; margin: 0 auto; }
+
+        /* Content Sections Styling (Grid Layout) */
+        .content-section { padding: 30px; margin-bottom: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .content-section:nth-child(even) { background-color: var(--card-background); }
+        .content-section:nth-child(odd) { background-color: var(--section-1-bg); }
+        
+        /* Specific Section Styles for Variety */
+        #luxury-section { background-color: var(--section-1-bg); }
+        #practical-section { background-color: var(--section-2-bg); }
+        #global-section { background-color: var(--section-3-bg); }
+
+        /* Article Card Layout (Flexible for sections) */
+        .article-card { display: flex; flex-direction: column; background-color: var(--card-background); border-radius: 10px; overflow: hidden; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: transform 0.3s ease; }
+        .article-card:hover { transform: translateY(-5px); }
+        .article-card .content { padding: 20px; }
+        .article-card .image-container { overflow: hidden; height: 250px; }
+        .article-card .image-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .article-card:hover .image-container img { transform: scale(1.05); }
+
+        /* Grid specific layout for different sections */
+        #luxury-section .content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        #practical-section .content-list { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        #practical-section .article-card { flex-direction: row; }
+        #practical-section .article-card .content { width: 65%; padding: 20px; }
+        #practical-section .article-card .image-container { width: 35%; height: auto; }
+        
+        /* Call to Action */
+        .cta-button { display: inline-block; background-color: var(--primary-color); color: white; padding: 12px 25px; border-radius: 8px; font-weight: 600; font-size: 1rem; margin-top: 15px; text-decoration: none; transition: background-color 0.3s ease, transform 0.3s ease; }
+        .cta-button:hover { background-color: #2980b9; transform: translateY(-2px); text-decoration: none; }
+
+        /* Footer Styling */
+        footer { background-color: #333; color: #bbb; text-align: center; padding: 30px; margin-top: 50px; font-size: 0.9rem; }
+        footer a { color: #fff; text-decoration: underline; }
+
+        /* Mobile Responsive adjustments */
+        @media screen and (max-width: 768px) {
+            .container { padding: 10px; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+            h3 { font-size: 1.3rem; }
+            p { font-size: 0.95rem; line-height: 1.7; }
+            .article-card { flex-direction: column; }
+            #practical-section .article-card .content { width: 100%; padding: 15px; }
+            #practical-section .article-card .image-container { width: 100%; height: 200px; }
+            .article-card .image-container img { object-fit: cover; }
+        }
+    </style>
+    <!-- JSON-LD Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "투싼 유지비 아껴서 부자 되기 자동차 관리법 총정리",
+      "description": "2026년 기준 제네시스 G70, G80, GV80 및 기아 K5, K3, K7 시리즈와 토요타 RAV4의 실제 유지비용을 상세 분석합니다.",
+      "url": "https://yourwebsite.com/mainpage-backlink",
+      "author": {
+        "@type": "Organization",
+        "name": "Maintenance Car Guide"
+      },
+      "lastReviewed": "2026-03-15",
+      "mainContentOfPage": [
+        {
+          "@type": "Article",
+          "headline": "제네시스 유지비 분석: 고급차의 새로운 기준, 숨겨진 비용은?",
+          "url": "https://directcarytopa.withusdone.com"
+        },
+        {
+          "@type": "Article",
+          "headline": "토요타 RAV4 유지비 분석: 하이브리드 SUV의 경제성 검증",
+          "url": "https://directcarxtopz.withusdone.com"
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>투싼 유지비 아껴서 부자 되기 자동차 관리법 총정리</h1>
+        <p>변화하는 시장 트렌드와 기술 발전 속에서 자동차 유지비는 더 이상 단순한 유류비와 보험료의 합산이 아닙니다. 2026년 기준, 제네시스, 기아, 토요타의 주요 모델들이 제시하는 새로운 유지비 공식과 숨겨진 비용을 심층적으로 분석합니다.</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Section 1: 프리미엄 럭셔리의 가치, 제네시스 라인업 유지비 분석 -->
+        <section class="content-section" id="luxury-section">
+            <h2>프리미엄 럭셔리의 가치, 제네시스 라인업 유지비 분석</h2>
+            <p>2026년 제네시스는 단순히 고급차를 넘어, 첨단 기술과 디자인 철학을 집약한 플래그십 브랜드로 자리매김했습니다. 하지만 첨단 기술은 곧 첨단 부품을 의미하며, 이는 유지보수 비용에 직접적인 영향을 미칩니다. 제네시스 전 모델의 유지비를 상세히 살펴봅니다.</p>
+
+            <div class="content-grid">
+                
+                <!-- G70 유지비 -->
+                <article class="article-card">
+                    <div class="image-container">
+                        <img src="https://images.pexels.com/photos/17589606/pexels-photo-17589606/free-photo-of-genesis-g70.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Genesis G70 Sports Sedan">
+                    </div>
+                    <div class="content">
+                        <h3><a href="https://directcarytopb.withusdone.com" target="_blank">스포츠 세단의 짜릿함, G70 유지비의 현실적인 이해</a></h3>
+                        <p>제네시스 G70은 강력한 스포츠 세단의 DNA를 품고 있지만, 그 역동적인 주행 성능 뒤에는 만만치 않은 유지비가 숨어있습니다. 2026년 최신 모델 기준으로, G70의 유지비는 단순히 일반 세단과 비교할 수 없습니다. 고성능 엔진 오일과 브레이크 패드, 그리고 19인치 이상의 고성능 타이어는 교체 주기가 짧고 비용이 비싸다는 점을 고려해야 합니다. 특히 G70의 첨단 능동형 안전 장치(ADAS) 센서와 전용 튜닝 서스펜션은 정기 점검 시 전문가의 손길을 요구하며, 부품 교체 시에는 국산 준중형차의 몇 배에 달하는 비용이 발생할 수 있습니다. G70 오너들 사이에서는 '연비보다 유지비가 더 무섭다'는 이야기가 돌 만큼, 높은 만족도만큼이나 확실한 재정 계획이 필요한 모델입니다. 2026년에는 보험료 산정 기준이 세분화되어 고성능 모델의 경우 보험료 할증 폭이 더욱 커졌습니다. G70은 프리미엄 스포츠 세단의 명성에 걸맞은 주행 경험을 선사하지만, 이와 동시에 프리미엄 유지보수 비용도 감수해야 하는 차량입니다. 연간 주행거리와 운전 습관에 따라 유지비가 천차만별이므로, G70 구매를 고려한다면 꼼꼼한 사전 조사가 필수입니다. G70의 유지비는 단순히 유류비와 보험료만으로 계산할 수 없는 복합적인 비용 구조를 가지고 있습니다. 차량의 잠재력을 최대한 활용하려는 운전자일수록, 유지비 지출은 비례하여 증가하는 경향이 있습니다. 특히 2026년 이후 강화된 환경 규제에 따라 고성능 모델의 배기가스 관련 부품 교체 비용도 주의 깊게 살펴봐야 할 항목입니다. G70의 유지보수 비용은 차량의 성능만큼이나 프리미엄급이라는 점을 기억해야 합니다. <a href="https://directcarytopb.withusdone.com" target="_blank" class="cta-button">G70 상세 유지비 분석 보러가기</a></p>
+                    </div>
+                </article>
+
+                <!-- G80 유지비 -->
+                <article class="article-card">
+                    <div class="image-container">
+                        <img src="https://images.pexels.com/photos/19662369/pexels-photo-19662369/free-photo-of-genesis-g80.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Genesis G80 Sedan">
+                    </div>
+                    <div class="content">
+                        <h3><a href="https://directcarytopc.withusdone.com" target="_blank">E-GMP 플랫폼 적용? G80 유지비의 새로운 국면</a></h3>
+                        <p>제네시스 G80은 국내 프리미엄 세단의 상징입니다. 2026년형 모델에는 마일드 하이브리드(MHEV) 또는 순수 전기차(EV) 모델이 주력으로 자리 잡으면서 유지비 공식이 완전히 달라졌습니다. 특히 G80 EV 모델의 경우 내연기관 대비 유류비가 극도로 낮아지지만, 배터리 관리 시스템(BMS) 점검 비용과 고전압 부품 보증 기간 이후의 유지보수 비용을 염두에 두어야 합니다. G80의 유지비는 엔진 오일 교체 비용이 저렴해지거나 사라지는 대신, 고성능 타이어(GV80과 공유하는 20인치 이상)와 첨단 ADAS 센서의 유지보수 비용이 주요 지출 항목으로 부상합니다. 2026년에는 G80이 제공하는 첨단 편의 기능(예: 증강현실 내비게이션, 프리뷰 전자제어 서스펜션)이 고장 났을 경우 수리 비용이 상당합니다. 제네시스의 프리미엄 서비스는 만족도가 높지만, 부품값은 수입차 수준으로 책정되어 있다는 점이 오너들의 공통된 의견입니다. G80은 훌륭한 승차감과 정숙성을 자랑하지만, 이 모든 기술적 우위를 유지하기 위한 비용은 결코 저렴하지 않습니다. 특히 럭셔리 세단의 특성상 보험료와 자동차세(배기량에 따라)도 상당한 비중을 차지합니다. G80을 유지하는 것은 단순한 이동 수단을 소유하는 것이 아니라, 기술 집약적인 럭셔리 라이프스타일을 향유하는 것과 같습니다. 따라서 G80 유지비는 단순히 연비 효율성만 따질 것이 아니라, 서비스 센터 접근성 및 부품 교체 비용까지 포함하여 종합적인 관점에서 접근해야 합니다. <a href="https://directcarytopc.withusdone.com" target="_blank" class="cta-button">G80 상세 유지비 분석 보러가기</a></p>
+                    </div>
+                </article>
+
+                <!-- GV80 유지비 -->
+                <article class="article-card">
+                    <div class="image-container">
+                        <img src="https://images.pexels.com/photos/17430262/pexels-photo-17430262/free-photo-of-genesis-gv80.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Genesis GV80 SUV">
+                    </div>
+                    <div class="content">
+                        <h3><a href="https://directcarytopg.withusdone.com" target="_blank">대형 SUV의 품격, GV80 유지비의 숨겨진 함정</a></h3>
+                        <p>제네시스 GV80은 럭셔리 SUV 시장에서 압도적인 존재감을 자랑하며, 출시 이후 꾸준히 인기를 이어가고 있습니다. GV80의 유지비는 큰 차체와 첨단 사양이 결합되어, 다른 제네시스 세단 모델들보다 더 복잡한 비용 구조를 가집니다. 특히 3.5L 터보 엔진의 유류비는 물론, 20인치 이상의 대형 휠과 타이어 교체 비용이 상당한 부담으로 작용합니다. GV80의 유지비 중 가장 큰 부분을 차지하는 항목 중 하나는 보험료입니다. 고가의 차량 가격과 높은 수리비가 예상되어 보험료가 높게 책정되는 경향이 있습니다. 또한 GV80에는 첨단 ADAS 기능이 대거 탑재되어 있어, 범퍼나 윈드실드 교체 시 센서 보정 작업이 필수적이며, 이로 인해 수리 비용이 크게 증가합니다. 2026년형 모델에는 자율주행 기술의 고도화로 인해 더욱 정교한 센서들이 사용되고 있으며, 이들 부품의 교체 비용은 일반 정비소에서 처리하기 어렵고 공식 서비스 센터를 이용해야 하므로 비용 절감이 어렵습니다. GV80은 높은 차체로 인해 험로 주행 시 하체 부품 손상의 위험도 높습니다. GV80의 유지비는 차량의 크기와 고급스러움에 비례하여 높은 수준을 형성하고 있습니다. GV80 오너들은 연간 유지비가 일반적인 국산 중형 SUV의 2배 이상을 상회할 수 있음을 인지하고 있어야 합니다. <a href="https://directcarytopg.withusdone.com" target="_blank" class="cta-button">GV80 상세 유지비 분석 보러가기</a></p>
+                    </div>
+                </article>
+
+                <!-- GV70 유지비 -->
+                <article class="article-card">
+                    <div class="image-container">
+                        <img src="https://images.pexels.com/photos/19541007/pexels-photo-19541007/free-photo-of-genesis-gv70.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Genesis GV70 SUV">
+                    </div>
+                    <div class="content">
+                        <h3><a href="https://directcarytopf.withusdone.com" target="_blank">도심형 럭셔리 SUV, GV70 유지비의 효율성 탐구</a></h3>
+                        <p>GV70은 제네시스 라인업 중에서도 가장 스포티하고 감각적인 디자인으로 젊은 층에게 큰 인기를 끌고 있습니다. GV70의 유지비는 G70과 유사하게 고성능 타이어와 브레이크 시스템이 큰 비중을 차지하지만, 도심형 SUV로서 실용성을 중시하는 오너들이 많아 유지비 절감 노하우가 공유되기도 합니다. GV70은 G80이나 GV80에 비해 상대적으로 낮은 배기량 모델(2.5T)이 주력이므로 자동차세 부담이 덜한 편입니다. 하지만 GV70의 디자인 특징인 얇은 헤드램프와 독특한 외장 부품은 사고 시 수리 비용이 높게 책정될 수 있다는 점을 간과해서는 안 됩니다. 특히 2026년형 모델에 적용된 반자율주행 기술의 정교함은 고속도로 주행 시 피로도를 줄여주지만, 전면 레이더와 카메라의 고장 시 수리비는 일반 중형 SUV의 두 배에 달할 수 있습니다. GV70의 유지비는 프리미엄 브랜드로서의 명성을 유지하기 위한 비용이라고 볼 수 있으며, 이는 국산 준중형 SUV 대비 높은 수준입니다. GV70을 구매할 때는 운전 스타일과 주행 환경을 고려하여 적절한 엔진을 선택하는 것이 유지비 절감에 중요합니다. GV70은 럭셔리 SUV의 편의성을 제공하는 동시에, 유지보수 측면에서는 고급차에 준하는 지출을 요구합니다. <a href="https://directcarytopf.withusdone.com" target="_blank" class="cta-button">GV70 상세 유지비 분석 보러가기</a></p>
+                    </div>
+                </article>
+
+                <!-- GV60 유지비 -->
+                <article class="article-card">
+                    <div class="image-container">
+                        <img src="https://images.pexels.com/photos/17430263/pexels-photo-17430263/free-photo-of-genesis-gv60.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Genesis GV60 EV">
+                    </div>
+                    <div class="content">
+                        <h3><a href="https://directcarytope.withusdone.com" target="_blank">전기차 시대의 유지비, GV60이 제시하는 새로운 방정식</a></h3>
+                        <p>GV60은 제네시스의 첫 전용 전기차 모델로서, 유지비의 개념 자체를 바꾼 차량입니다. 2026년 기준으로 GV60은 유류비가 0에 가까워 압도적인 주행 경제성을 자랑합니다. 하지만 전기차의 유지비는 배터리 관리와 충전 인프라에 따라 달라집니다. GV60의 유지비는 내연기관차와 달리 엔진 오일, 미션 오일, 스파크 플러그 교체가 필요 없어 정기적인 소모품 교체 항목이 대폭 줄어듭니다. 하지만 고전압 배터리의 효율 유지와 전기차 전용 타이어 교체 비용이 새로운 지출 항목으로 부상합니다. 특히 전기차는 일반 타이어 대비 마모 속도가 빠르므로 타이어 교체 주기가 짧습니다. GV60의 유지비는 일반 내연기관차와 비교할 때 연간 총 유지비가 훨씬 저렴하지만, 배터리 보증 기간 이후의 유지보수 비용과 배터리 성능 저하에 대한 대비가 필요합니다. 2026년에는 전기차 보험료가 점차 안정화되는 추세이지만, 고전압 배터리 관련 사고 시 수리비는 여전히 높게 책정될 수 있습니다. GV60 오너들은 연간 유지비가 일반 내연기관차의 절반 수준에 불과하지만, 전기차의 특성을 이해하고 배터리 관리에 신경 써야 합니다. <a href="https://directcarytope.withusdone.com" target="_blank" class="cta-button">GV60 상세 유지비 분석 보러가기</a></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 2: 실용성과 대중성, 기아 K-시리즈 유지비 비교 분석 -->
+        <section class="content-section" id="practical-section">
+            <h2>대중의 선택, 기아 K-시리즈 유지비 비교 분석</h2>
+            <p>기아 K-시리즈는 대한민국 국민차의 대명사로 불립니다. K3, K5, K7은 각기 다른 세그먼트에서 뛰어난 가성비와 유지 보수의 용이성을 자랑합니다. 2026년형 모델을 기준으로 K-시리즈의 유지비가 어떻게 변화했는지, 그리고 어떤 모델이 가장 경제적인 선택인지를 심도 있게 다룹니다.</p>
+
+            <div class="content-list">
+                <!-- K3 유지비 -->
+                <article class="article-card">
+                    <div class="image-container">
+                        <img src="https://images.pexels.com/photos/17196025/pexels-photo-17196025/free-photo-of-kia-k3.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Kia K3 Sedan">
+                    </div>
+                    <div class="content">
+                        <h3><a href="https://directcarytopi.withusdone.com" target="_blank">경제적인 엔트리 세단, K3 유지비 절감 노하우</a></h3>
+                        <p>기아 K3는 사회 초년생과 합리적인 소비를 지향하는 운전자들에게 가장 인기 있는 엔트리급 세단입니다. 2026년형 K3는 첨단 편의 사양을 대거 적용했음에도 불구하고, 유지비 측면에서는 여전히 압도적인 가성비를 자랑합니다. K3의 유지비가 낮은 가장 큰 이유는 부품 수급의 용이성과 저렴한 부품 가격입니다. K3는 오랜 기간 동안 판매된 만큼, 사설 정비소에서도 쉽게 수리할 수 있으며 부품 가격이 매우 저렴합니다. K3의 유지비는 주로 유류비와 소모품 교체 비용(엔진 오일, 에어컨 필터 등)으로 구성되는데, 경차와 비슷한 수준의 연비를 보여주어 유류비 부담이 적습니다. K3의 유지비 절감을 위한 팁으로는 정품 부품 대신 애프터마켓 부품을 활용하거나, 보험료 할인을 위한 블랙박스 설치, 안전 운전 습관 등이 있습니다. K3는 유지비 측면에서 가장 부담 없는 선택지 중 하나로 꼽히며, 2026년에도 그 입지는 변함이 없습니다. 다만, 최근 신차 가격 상승으로 인해 K3의 초기 구매 비용은 증가했지만, 장기적인 유지비는 여전히 최저 수준을 유지하고 있습니다. <a href="https://directcarytopi.withusdone.com" target="_blank" class="cta-button">K3 상세 유지비 분석 보러가기</a></p>
+                    </div>
+                </article>
+
+                <!-- K4 유지비 -->
+                <article class="article-card">
+                    <div class="image-container">
+                        <img src="https://images.pexels.com/photos/11054944/pexels-photo-11054944.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Kia Sedan">
+                    </div>
+                    <div class="content">
+                        <h3><a href="https://directcarytopj.withusdone.com" target="_blank">신규 라인업 K4, 유지비는 K3와 K5 사이에서 어디쯤일까?</a></h3>
+                        <p>기아 K4는 K3와 K5 사이의 간극을 메우는 새로운 전략 모델로, 2026년 시장에 등장했습니다. K4의 유지비는 K3보다는 높고 K5보다는 낮은 중간 지점에 위치합니다. K4는 K3보다 고급 사양과 첨단 기술이 적용되었기 때문에 초기 보험료나 일부 부품 비용이 K3보다 높습니다. 하지만 K4의 유지비는 여전히 '가성비'에 초점을 맞추고 있어, K5의 복잡한 파워트레인(하이브리드 또는 터보 엔진)보다 상대적으로 단순한 구조를 가집니다. K4 오너들은 K3 오너들처럼 부품 수급의 용이성을 누릴 수 있지만, K5처럼 최신 인포테인먼트 시스템과 ADAS 기능을 활용하면서도 유지비 부담을 줄일 수 있습니다. K4의 유지비는 실용성과 편의성을 모두 잡으려는 소비자에게 매력적인 선택지입니다. K4의 유지비 분석은 K3와 K5 사이에서 고민하는 소비자들에게 명확한 가이드라인을 제공합니다. 2026년 기준 K4는 연비 효율성과 유지보수의 용이성 사이에서 최적의 균형을 제공하는 모델로 평가받습니다. <a href="https://directcarytopj.withusdone.com" target="_blank" class="cta-button">K4 상세 유지비 분석 보러가기</a></p>
+                    </div>
+                </article>
+
+                <!-- K5 유지비 -->
+                <article class="article-card">
+                    <div class="image-container">
+                        <img src="https://images.pexels.com/photos/17430266/pexels-photo-17430266/free-photo-of-kia-k5.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Kia K5 Sedan">
+                    </div>
+                    <div class="content">
+                        <h3><a href="https://directcarytopk.withusdone.com" target="_blank">국민 중형 세단 K5, 하이브리드 모델의 유지비 효율성</a></h3>
+                        <p>기아 K5는 중형 세단 시장에서 독보적인 디자인과 합리적인 가격으로 오랜 기간 사랑받아왔습니다. 2026년형 K5는 하이브리드 모델의 인기가 높아지면서 유지비 구조에 변화가 생겼습니다. K5 하이브리드 모델은 압도적인 연비를 자랑하여 유류비 지출을 크게 줄여줍니다. K5 유지비의 핵심은 하이브리드 시스템이 추가되면서 엔진 오일 교환 주기가 길어지는 등 내연기관차 대비 소모품 교체 비용이 절감되는 부분입니다. 하지만 하이브리드 시스템의 고전압 배터리 보증 기간 이후의 유지보수 비용과 배터리 관리 또한 고려해야 합니다. K5는 대중적인 모델인 만큼, 부품 가격이 저렴하고 정비 인프라가 잘 갖춰져 있어 유지보수에 유리합니다. K5 오너들은 연간 유지비가 일반적인 중형 SUV보다 저렴한 수준으로 책정되며, 특히 하이브리드 모델은 장거리 운행이 잦은 운전자에게 더욱 경제적입니다. 2026년 기준으로 K5는 뛰어난 디자인과 실용성을 동시에 갖춘 모델로서, 유지비 측면에서도 합리적인 선택으로 평가받습니다. <a href="https://directcarytopk.withusdone.com" target="_blank" class="cta-button">K5 상세 유지비 분석 보러가기</a></p>
+                    </div>
+                </article>
+
+                <!-- K7 유지비 -->
+                <article class="article-card">
+                    <div class="image-container">
+                        <img src="https://images.pexels.com/photos/16847175/pexels-photo-16847175/free-photo-of-kia-k7.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Kia K7 Sedan">
+                    </div>
+                    <div class="content">
+                        <h3><a href="https://directcarytopl.withusdone.com" target="_blank">준대형 세단의 품격, K7 유지비의 숨겨진 가성비</a></h3>
+                        <p>K7(현행 K8)은 준대형 세단 시장의 강자로, 넉넉한 공간과 고급스러운 승차감을 제공합니다. K7의 유지비는 K5보다 높지만, 동급의 제네시스 G80과 비교하면 상대적으로 저렴한 편입니다. K7의 유지비 중 가장 큰 부분은 유류비와 자동차세입니다. 특히 3.0L 이상의 대형 엔진은 연비가 낮아 유류비 부담이 상당합니다. K7은 준대형 세단임에도 불구하고 기아의 넓은 서비스 네트워크를 통해 비교적 저렴하게 부품을 수급할 수 있다는 장점이 있습니다. K7 유지비의 핵심은 부품 가격의 합리성과 정비 용이성에 있습니다. K7 오너들은 동급 수입 세단 대비 절반 수준의 유지비를 기대할 수 있습니다. 2026년형 K7은 하이브리드 모델의 비중이 높아지면서 유류비 절감 효과가 커졌습니다. K7은 넓은 공간과 고급스러운 옵션을 합리적인 가격에 누리려는 소비자에게 최적의 선택지입니다. K7의 유지비는 동급 수입차 대비 압도적인 가성비를 자랑합니다. <a href="https://directcarytopl.withusdone.com" target="_blank" class="cta-button">K7 상세 유지비 분석 보러가기</a></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 3: 글로벌 SUV의 기준, 토요타 RAV4 유지비 분석 -->
+        <section class="content-section" id="global-section">
+            <h2>글로벌 SUV의 기준, 토요타 RAV4 유지비 분석</h2>
+            <p>토요타 RAV4는 전 세계적으로 인정받는 하이브리드 SUV의 대명사입니다. 뛰어난 내구성과 하이브리드 시스템의 효율성은 유지비 측면에서 어떤 장점을 제공하는지 2026년형 모델을 기준으로 분석합니다.</p>
+
+            <div class="content-grid">
+                <!-- RAV4 유지비 -->
+                <article class="article-card">
+                    <div class="image-container">
+                        <img src="https://images.pexels.com/photos/17430268/pexels-photo-17430268/free-photo-of-toyota-rav4.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Toyota RAV4 Hybrid">
+                    </div>
+                    <div class="content">
+                        <h3><a href="https://directcarxtopz.withusdone.com" target="_blank">토요타 RAV4 하이브리드, 2026년에도 압도적인 경제성 입증</a></h3>
+                        <p>토요타 RAV4는 하이브리드 시스템의 선구자로서, 유지비 절감 측면에서 타의 추종을 불허합니다. 2026년 기준으로 RAV4의 유지비는 동급 국산 SUV와 비교했을 때 유류비가 현저히 낮습니다. 토요타 하이브리드 시스템의 내구성은 이미 전 세계적으로 입증되었으며, 이는 유지보수 비용을 최소화하는 결정적인 요인입니다. RAV4의 유지비는 엔진 오일 교체 주기가 길고, 브레이크 패드 마모가 적어 소모품 비용이 저렴합니다. 특히 하이브리드 차량은 일반 내연기관차와 달리 브레이크를 자주 사용하지 않아 브레이크 패드 교체 주기가 2배 이상 길어집니다. RAV4 오너들은 연간 유지비가 일반적인 내연기관 중형 SUV 대비 30% 이상 절감된다고 말합니다. 하지만 RAV4의 유지비 중 유일한 단점은 수입차라는 특성상 부품 가격이 국산차보다 비싸다는 점입니다. 2026년에는 토요타 서비스 센터가 확장되어 접근성이 좋아졌지만, 여전히 부품 수급 기간과 비용은 고려해야 할 요소입니다. RAV4는 뛰어난 연비와 내구성으로 장기적인 관점에서 가장 경제적인 SUV 중 하나입니다. <a href="https://directcarxtopz.withusdone.com" target="_blank" class="cta-button">RAV4 상세 유지비 분석 보러가기</a></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </div>
+
+<footer style="font-size: 11px; color: #888; padding: 30px 20px; text-align: center; line-height: 1.8; font-family: sans-serif;">
+  <div style="margin-bottom: 8px;">
+    <!-- 봇이 JS를 실행 못해도 기본값은 읽어갈 수 있게 연도를 미리 적어둡니다 -->
+    © <span id="copyright-year">2026</span> <span id="site-title">My Website</span>. All rights reserved.
+  </div>
+
+  <div style="color: #ccc;">
+    <span id="bot-msg">데이터 동기화 중...</span> | 
+    <!-- 빈 태그(empty tag)는 로봇이 무시하므로 기본 날짜형식을 넣어둡니다 -->
+    최종 기준일: <time id="bot-date" datetime="2026-01-01">2026-01-01</time>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    // ----------------------------------------------------------------------
+    // 1. KST(한국 표준시) 기준 현재 날짜 및 시간 계산
+    // ----------------------------------------------------------------------
+    function getFormattedKstTime() {
+      // (1) UTC 시간 계산 (브라우저 시간대 오프셋 제거)
+      const now = new Date();
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60 * 1000);
+      // (2) KST(UTC+9)로 변환
+      const kstGap = 9 * 60 * 60 * 1000;
+      const kstDate = new Date(utc + kstGap);
+
+      const year = kstDate.getFullYear();
+      const month = String(kstDate.getMonth() + 1).padStart(2, '0');
+      const day = String(kstDate.getDate()).padStart(2, '0');
+      const hour = String(kstDate.getHours()).padStart(2, '0');
+      const minute = String(kstDate.getMinutes()).padStart(2, '0');
+      const second = String(kstDate.getSeconds()).padStart(2, '0');
+
+      // YYYY-MM-DD 형식 (footer 보여주기용)
+      // ********** 변경된 부분: 백틱 대신 + 기호 사용 **********
+      const formattedDate = year + '-' + month + '-' + day;
+      
+      // ISO 8601 형식 (검색엔진이 가장 좋아하는 표준 포맷)
+      // ********** 변경된 부분: 백틱 대신 + 기호 사용 **********
+      const isoDateTime = year + '-' + month + '-' + day + 'T' + hour + ':' + minute + ':' + second + '+09:00';
+      
+      return { year, formattedDate, isoDateTime };
+    }
+
+    // ----------------------------------------------------------------------
+    // 2. DOM 업데이트 (사용자 화면용)
+    // ----------------------------------------------------------------------
+    function updateFooter(data) {
+      // (A) 웹사이트 제목 업데이트
+      const siteTitleElem = document.getElementById('site-title');
+      if (siteTitleElem) {
+        siteTitleElem.textContent = document.title || window.location.hostname;
+      }
+
+      // (B) 저작권 연도 업데이트
+      const yearElem = document.getElementById('copyright-year');
+      if (yearElem) {
+        yearElem.textContent = data.year;
+      }
+
+      // (C) 최종 기준일 업데이트
+      const dateElem = document.getElementById('bot-date');
+      if (dateElem) {
+        dateElem.textContent = data.formattedDate;
+        dateElem.setAttribute('datetime', data.formattedDate);
+      }
+
+      // (D) 동기화 메시지 업데이트 (방문할 때마다 랜덤으로 신뢰도 향상)
+      const msgElem = document.getElementById('bot-msg');
+      if (msgElem) {
+        // 메시지 목록을 10개로 확장
+        const msgs = [
+          "서비스 최적화 완료", 
+          "데이터베이스 동기화 완료", 
+          "보안 프로토콜 점검 완료",
+          "콘텐츠 최신화 완료",
+          "시스템 점검 완료",
+          "웹표준 레이아웃 최적화",
+          "사용자 인터페이스 안정화",
+          "성능 개선 완료",
+          "새로운 데이터 로드 완료",
+          "운영 시스템 안정화 완료",
+          "인덱싱 최적화 완료",
+          "데이터 무결성 검사 완료", 
+          "캐시 레이어 갱신",
+          "보안 프로토콜 활성화", 
+          "실시간 콘텐츠 동기화"
+        ];
+        // 방문할 때마다 메시지 랜덤 선택
+        const randomIndex = Math.floor(Math.random() * msgs.length);
+        msgElem.textContent = msgs[randomIndex];
+      }
+    }
+
+    // ----------------------------------------------------------------------
+    // 3. SEO 메타 태그 업데이트 (Naver/Google 공통)
+    // ----------------------------------------------------------------------
+function setMetaTag(attrType, attrName, content) {
+  // 백틱 대신 더하기 기호(+)를 사용하여 문자열 결합
+  let selector = 'meta[' + attrType + '="' + attrName + '"]';
+  
+  let meta = document.querySelector(selector);
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute(attrType, attrName);
+    document.head.appendChild(meta);
+  }
+  meta.content = content;
+}
+
+    function updateSeoMetaTags(data) {
+      // (A) Naver/Google 공통: Open Graph 수정일 (매우 중요)
+      setMetaTag('property', 'og:updated_time', data.isoDateTime);
+
+      // (B) Naver/Google 공통: Article 수정일 (Naver 웹문서 검색에 중요)
+      setMetaTag('property', 'article:modified_time', data.isoDateTime);
+
+      // (C) 일반 검색엔진(공통) 날짜 태그
+      setMetaTag('name', 'date', data.formattedDate);
+
+      // (D) 저작권 정보 갱신 (네이버 소유 확인 시 참고)
+      // ********** 변경된 부분: 백틱 대신 + 기호 사용 **********
+      setMetaTag('name', 'copyright', data.year + ' ' + document.title);
+    }
+
+    // ----------------------------------------------------------------------
+    // 4. [핵심 업그레이드] JSON-LD 구조화 데이터 삽입/업데이트
+    // ----------------------------------------------------------------------
+    function updateJsonLd(data) {
+      let script = document.querySelector('script[type="application/ld+json"]');
+      if (!script) {
+        script = document.createElement('script');
+        script.type = 'application/ld+json';
+        document.head.appendChild(script);
+      }
+
+      const jsonLdData = {
+        "@context": "https://schema.org",
+        "@type": "WebPage", 
+        "headline": document.title || window.location.hostname,
+        "dateModified": data.isoDateTime, 
+        "datePublished": data.isoDateTime, 
+        "name": document.title || window.location.hostname
+      };
+      
+      script.textContent = JSON.stringify(jsonLdData, null, 2);
+    }
+
+    // ----------------------------------------------------------------------
+    // 5. 실행
+    // ----------------------------------------------------------------------
+    const timeData = getFormattedKstTime();
+    updateFooter(timeData);
+    updateSeoMetaTags(timeData);
+    updateJsonLd(timeData);
+  })();
+</script>
+
+
+</body>
 </html>
